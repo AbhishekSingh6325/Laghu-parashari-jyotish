@@ -1,0 +1,12 @@
+{
+  "name": "vedic-jyotish-auto-sync",
+  "version": "1.0.0",
+  "description": "Dynamic Vedic Jyotish website with automatic JSON persistence backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

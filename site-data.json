@@ -1,0 +1,323 @@
+{
+  "schema": "vedic-jyotish-website-bundle-v1",
+  "exportedAt": "2026-12-03T09:59:36.974Z",
+  "site": {
+    "siteName": "𝐀𝐒𝐓𝐑𝐎𝐋𝐎𝐆𝐘 𝐛𝐚𝐬𝐞𝐝 𝐨𝐧 \"𝐋𝐀𝐆𝐇𝐔 𝐏𝐀𝐑𝐀𝐒𝐇𝐀𝐑𝐈\"",
+    "logoImage": "uploads/Logo-1796234143693.png",
+    "guruImage": "uploads/Main_Image-1796234416549.png",
+    "guruName": "Rajendra Pratap Singh",
+    "guruSubtitle": "Laghu Parashari Scholar",
+    "shloka": "\"Jyotisham Suryadi Grahanam Bodhakam Shastram\"",
+    "whatsappNumber": "8858115318",
+    "location": "Raebareli, Uttar Pradesh, India",
+    "phone": "+91 88581 15318",
+    "email": "contact@vedicjyotishkendra.in",
+    "timings": "Morning 9:00 AM - 1:00 PM | Evening 4:00 PM - 7:00 PM",
+    "shortIntro": "With over four decades of dedicated study in Parashari Jyotish, Muhurta Shastra, and Vedic Panchang, Dada Ji has guided thousands of families and authored foundational Hindi and Sanskrit books on classical astrology.",
+    "biography": "Rajendra Pratap Singh is a Vedic astrologer, educator, and founder of the YouTube channel ASTROLOGY based on \"LAGHU PARASHARI\". With a deep commitment to preserving and teaching authentic classical Jyotish, his work centers on making the core mathematical and philosophical rules of Parashari astrology accessible to modern learners and seekers.",
+    "philosophyQuote": "True Jyotish guides right action and clarity of mind; it should never spread fear.",
+    "siteNameHi": "'लघु पराशरी' पर आधारित ज्योतिष",
+    "guruNameHi": "राजेंद्र प्रताप सिंह",
+    "guruSubtitleHi": "लघु पाराशरी एवं वैदिक ज्योतिष मार्गदर्शक",
+    "shortIntroHi": "पाराशरी ज्योतिष, लघु पाराशरी सिद्धांत, मुहूर्त शास्त्र और वैदिक पंचांग के गहन अध्ययन व मार्गदर्शन के माध्यम से शास्त्रीय ज्ञान को सरल रूप में प्रस्तुत किया गया है।",
+    "biographyHi": "राजेंद्र प्रताप सिंह जी के मार्गदर्शन में लघु पाराशरी, कुंडली विश्लेषण, दशा प्रणाली और वैदिक पंचांग से जुड़े प्रामाणिक सिद्धांतों व व्यावहारिक ज्ञान को साझा किया जाता है।",
+    "philosophyQuoteHi": "सच्चा ज्योतिष सही कर्म और मन की स्पष्टता का मार्गदर्शन देता है; यह कभी भय नहीं फैलाता।",
+    "locationHi": "रायबरेली, उत्तर प्रदेश, भारत",
+    "timingsHi": "प्रातः 9:00 AM - 1:00 PM | सायं 4:00 PM - 7:00 PM",
+    "booksAndOrderEnabled": false,
+    "booksAndOrderUpdatedAt": 1796291976947
+  },
+  "videos": [
+    {
+      "id": "vid-1796281810815",
+      "youtubeId": "ADoO8OcBhjI",
+      "title": "कुंभ लग्न के राजयोग।",
+      "category": "lagn",
+      "duration": "25:00",
+      "description": "This video, presented by Rajendra from the channel Astrology based on \"LAGHU PARASHARI\", provides a detailed analysis of Rajyogas (auspicious planetary combinations) specifically for those with a Kumbh Lagna (Aquarius Ascendant)."
+    },
+    {
+      "id": "vid-1796281728972",
+      "youtubeId": "gNeaGWcNo68",
+      "title": "मीन लग्न के राजयोग।",
+      "category": "lagn",
+      "duration": "25:00",
+      "description": "This video by Rajendra, part of his Astrology based on Laghu Parashari series, explores the astrological significance and Raj Yogas (favorable planetary combinations) for the Pisces (Meen) Lagna (ascendant). As the final sign in the zodiac, Pisces is ruled by Jupiter and associated with the water element."
+    },
+    {
+      "id": "vid-1796281639998",
+      "youtubeId": "yI3-B29TEFw",
+      "title": "तृतीयेश के विभिन्न भावों में स्थित होने का फल।",
+      "category": "yesh",
+      "duration": "25:00",
+      "description": "This video, presented by Rajendra from the channel Astrology based on \"Laghu Parashari\", explains the astrological impact of the Lord of the Third House (Tritiyesh) when it is positioned in different houses of a birth chart"
+    },
+    {
+      "id": "vid-1796281548907",
+      "youtubeId": "0APpBXB6wz4",
+      "title": "द्वितीयेश के विभिन्न भावों में स्थित होने का फल।",
+      "category": "yesh",
+      "duration": "25:00",
+      "description": "This video explores the astrological significance of the second house lord (Dviteeyesh) and its influence when placed in different houses of a birth chart, based on the principles of Laghu Parashari."
+    },
+    {
+      "id": "vid-1796234757717",
+      "youtubeId": "BcQpNaOlzDg",
+      "title": "लग्नेश के विभिन्न भावों में स्थित होने का फल",
+      "category": "yesh",
+      "duration": "25:00",
+      "description": "This video by Rajendra is the first in a 12-part series on how the Lagna Lord (Lagnesh—the lord of the first house) performs when placed in different houses of a horoscope according to the principles of Laghu Parashari astrology."
+    }
+  ],
+  "books": [
+    {
+      "id": "book-1796234988143",
+      "title": "Astrology Book v1",
+      "price": 350,
+      "language": "Hindi",
+      "pages": 240,
+      "stock": 20,
+      "available": true,
+      "badge": "New Edition",
+      "image": "uploads/Astrology_Book_v1-1796234974024.jpg",
+      "description": "Good Book"
+    },
+    {
+      "id": "book-1",
+      "title": "Brihat Kundali Vigyan (Part 1 & 2)",
+      "language": "Hindi & Sanskrit",
+      "pages": 340,
+      "price": 450,
+      "stock": 25,
+      "available": true,
+      "badge": "Bestseller",
+      "image": "",
+      "description": "Complete step-by-step manual on horoscope casting, house lords, yogas, and Dasha prediction."
+    },
+    {
+      "id": "book-2",
+      "title": "Nakshatra Rahasya evam Phalit Darpan",
+      "language": "Hindi",
+      "pages": 260,
+      "price": 350,
+      "stock": 18,
+      "available": true,
+      "badge": "New Edition",
+      "image": "",
+      "description": "Detailed analysis of all 27 Nakshatras, their Padas, deities, and practical life results."
+    },
+    {
+      "id": "book-3",
+      "title": "Saral Muhurta evam Panchang Bodh",
+      "language": "Hindi",
+      "pages": 210,
+      "price": 299,
+      "stock": 30,
+      "available": true,
+      "badge": "Classic",
+      "image": "",
+      "description": "Essential handbook for selecting auspicious Muhurtas for Griha Pravesh, Vivah, and Vyapar."
+    }
+  ],
+  "panchang": {
+    "tithi": "Guruvar Guru Sadhana Din",
+    "nakshatra": "Pushya / Punarvasu",
+    "muhurtaNote": "Auspicious day for study, granth reading, and Vedic sadhana.",
+    "upiId": "8858115318@ybl",
+    "shippingCharge": 50,
+    "autoDate": "2026-12-03",
+    "displayDate": "Thursday, 3 Dec 2026"
+  },
+  "gallery": [
+    {
+      "id": "gal-1",
+      "title": "Vedic Pravachan & Kundali Session",
+      "album": "Satsang & Pravachan",
+      "date": "2026",
+      "image": "",
+      "caption": "Classical Parashari Jyotish and Laghu Parashari discourse session."
+    },
+    {
+      "id": "gal-2",
+      "title": "Granth & Book Publication Archive",
+      "album": "Books & Granth",
+      "date": "2026",
+      "image": "",
+      "caption": "Traditional Hindi and Sanskrit Jyotish granths compiled for students."
+    },
+    {
+      "id": "gal-3",
+      "title": "Muhurta & Panchang Guidance",
+      "album": "Muhurta & Events",
+      "date": "2026",
+      "image": "",
+      "caption": "Shastriya muhurta consultation and family guidance."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "q": "How are book orders delivered and confirmed?",
+      "a": "Add books to your cart, choose UPI/QR or WhatsApp order flow, and submit your shipping details. You can also track and update order status inside Admin."
+    },
+    {
+      "id": "faq-2",
+      "q": "Are the YouTube discourses suitable for beginners in Jyotish?",
+      "a": "Yes, videos cover foundational concepts like Bhavas, Rashis, Nakshatras, Dashas, and Muhurta in clear, practical language."
+    },
+    {
+      "id": "faq-3",
+      "q": "Can I add or edit Panchang notes, Gallery items, and FAQs dynamically?",
+      "a": "Yes, open the Hidden Admin Control Center via the search box or Ctrl+Shift+A to manage Biography, Videos, Books, Gallery, Panchang/FAQs, Orders, and Sync."
+    }
+  ],
+  "videoCategories": [
+    "Uncategorized",
+    "Discourse",
+    "lagn",
+    "yesh",
+    "jtotish"
+  ],
+  "analytics": {
+    "totalSiteVisits": 2,
+    "todaySiteVisits": 2,
+    "lastVisitDate": "2026-12-03",
+    "totalVideoSeen": 0,
+    "videoSeenById": {}
+  },
+  "orders": [
+    {
+      "orderId": "ORD-1796235136007",
+      "name": "Rishabh Singh",
+      "phone": "9125137711",
+      "address": "826A/14,Acharya Dwiwedi Nagar, Raebareli",
+      "items": [
+        {
+          "id": "book-1796234988143",
+          "title": "Astrology Book v1",
+          "price": 350,
+          "qty": 2
+        }
+      ],
+      "total": 700,
+      "date": "2026-12-02T18:12:16.007Z",
+      "status": "Dispatched",
+      "courierName": "Trackon",
+      "awbNumber": "72154792354",
+      "history": [
+        {
+          "time": "03 Dec, 01:37 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:34 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:34 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:34 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:33 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:33 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:33 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:33 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:31 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:18 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:18 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 72154792354"
+        },
+        {
+          "time": "03 Dec, 01:15 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 500719077170"
+        }
+      ]
+    },
+    {
+      "orderId": "ORD-1796243367638",
+      "name": "abhishek singh",
+      "phone": "88581153158",
+      "address": "826A/14,Acharya Dwiwedi Nagar",
+      "paymentMode": "UPI / QR Pay",
+      "utr": "",
+      "coupon": "SHASTRA50",
+      "discount": 50,
+      "status": "Dispatched",
+      "items": [
+        {
+          "id": "book-1796234988143",
+          "title": "Astrology Book v1",
+          "price": 350,
+          "qty": 1
+        }
+      ],
+      "subtotal": 350,
+      "shipping": 50,
+      "total": 350,
+      "date": "2026-12-02T20:29:27.638Z",
+      "courierName": "Trackon",
+      "awbNumber": "2530125698",
+      "history": [
+        {
+          "time": "03 Dec, 02:14 am",
+          "status": "AWB Assigned",
+          "detail": "Trackon AWB: 2530125698"
+        }
+      ]
+    }
+  ],
+  "inquiries": [
+    {
+      "inquiryId": "INQ-1796235287928",
+      "name": "Abhishek Singh",
+      "phone": "9125137711",
+      "topic": "Kundali Consultation",
+      "birth": "",
+      "message": "Hello want consultation",
+      "date": "2026-12-02T18:14:47.928Z"
+    },
+    {
+      "inquiryId": "INQ-1796288215075",
+      "name": "Abhishek Singh",
+      "phone": "9125137711",
+      "topic": "Kundali Consultation",
+      "birth": "",
+      "message": "jgjghgh",
+      "date": "2026-12-03T08:56:55.075Z"
+    }
+  ]
+}

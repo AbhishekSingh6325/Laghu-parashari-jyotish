@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Vedic Jyotish Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="styles.css?v=20261206" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-vedic sticky-top">
+    <div class="container">
+      <a class="navbar-brand dynamic-logo-container" href="index.html">Vedic Jyotish Kendra</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+          <li class="nav-item books-nav-item d-none"><a class="nav-link" href="index.html#books">Books</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link " href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+          <li class="nav-item cart-nav-item ms-lg-2 mt-2 mt-lg-0 d-none">
+            <a class="btn btn-saffron btn-sm" href="cart.html">
+              <i class="bi bi-bag me-1"></i> Cart (<span class="cart-count-badge">0</span>)
+            </a>
+          </li>
+        </ul>
+        
+                <button type="button" class="btn btn-outline-warning btn-sm ms-lg-2 my-1 my-lg-0 lang-toggle-btn" onclick="toggleSiteLanguage()">हिंदी</button>
+        <form class="d-flex ms-lg-2 my-2 my-lg-0" autocomplete="off" onsubmit="handleSecretSearchSubmit(event)">
+          <input
+            id="secretSearchInput"
+            type="text"
+            inputmode="search"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-autocomplete="none"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            data-bwignore="true"
+            data-form-type="other"
+            readonly
+            onfocus="this.removeAttribute('readonly'); clearAdminCodeIfPresent(this);"
+            class="form-control form-control-sm secret-search-input"
+            placeholder="Search books or videos..."
+            aria-label="Search"
+            oninput="handleSecretSearchLiveInput()"
+          />
+        </form>
+    
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- SECRET SEARCH-BAR ADMIN CONTROL PANEL (Hidden until secret search code is entered) -->
+    <section id="secretAdminWrapper" class="py-5 d-none" style="background: #f3e6cf; border-top: 3px dashed #5c1916; border-bottom: 3px dashed #5c1916;">
+      <div class="container">
+        <div class="admin-panel-box p-4 p-md-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom pb-3 mb-4">
+            <div>
+              <span class="badge admin-badge-pill mb-1">Hidden Admin Mode</span>
+              <h2 class="mb-0">Website Dynamic Control Center</h2>
+            </div>
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="lockAndHideAdminPanel()">
+              <i class="bi bi-eye-slash me-1"></i> Lock &amp; Hide Admin
+            </button>
+          </div>
+
+          <!-- Step 1: PIN Gate -->
+          <div id="adminPinGate" class="row justify-content-center py-3">
+            <div class="col-md-6">
+              <div class="card border-warning">
+                <div class="card-body p-4 text-center">
+                  <i class="bi bi-shield-lock-fill fs-2 text-warning"></i>
+                  <h4 class="mt-2">Enter Admin PIN</h4>
+                  <p class="small text-muted">Default PIN is <code>2026</code> (changeable after unlock)</p>
+                  <form onsubmit="unlockAdminPanel(event)" class="d-flex gap-2">
+                    <input type="password" id="adminPinInput" class="form-control" placeholder="Enter PIN" required />
+                    <button type="submit" class="btn btn-maroon px-4">Unlock</button>
+                  </form>
+                  <div id="adminPinError" class="text-danger small mt-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Full Dynamic Controls -->
+          <div id="adminDashboard" class="d-none">
+            <div id="adminFeedbackToast"></div>
+            <div id="adminAnalyticsCards"></div>
+            <div class="p-3 mb-4 rounded border bg-white d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <h6 class="mb-1 fw-bold text-maroon"><i class="bi bi-book-half me-1"></i> Books &amp; Order Section Control</h6>
+                <div class="small text-muted">Jab chahein tab Book Store, Cart aur Order section poore site se band ya start kar sakte hain.</div>
+              </div>
+              <div class="form-check form-switch fs-5 mb-0">
+                <input class="form-check-input" type="checkbox" role="switch" id="adminBooksAndOrderEnabled" onchange="toggleBooksAndOrderSection(this.checked)" />
+                <label class="form-check-label fs-6 fw-semibold" for="adminBooksAndOrderEnabled">Books &amp; Order Active</label>
+              </div>
+            </div>
+
+            <ul class="nav nav-pills mb-4 gap-2" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabBioInfo" type="button">
+                  1. Biography &amp; Guruji Info
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabVideos" type="button">
+                  2. YouTube Videos
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabBooks" type="button">
+                  3. Book Purchasing Control
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabOrdersPin" type="button">
+                  4. Orders &amp; PIN
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabExtras" type="button">
+                  5. Gallery, Panchang &amp; FAQ
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabJsonSync" type="button">
+                  6. Auto-Sync &amp; JSON
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- Tab 1: Biography & Profile -->
+              <div class="tab-pane fade show active" id="tabBioInfo">
+                <form onsubmit="saveAdminBioAndInfo(event)">
+                  <div class="row g-3">
+                                        <div class="col-md-4">
+                      <label class="form-label fw-semibold">Website / Logo Name</label>
+                      <input type="text" id="adminSiteName" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Logo Image (URL or Upload)</label>
+                      <div class="input-group input-group-sm">
+                        <input type="text" id="adminLogoImage" class="form-control" placeholder="uploads/logo.png" />
+                        <label class="btn btn-outline-secondary mb-0">
+                          Upload <input type="file" accept="image/*" class="d-none" onchange="handleImageUploadToServer(this, 'adminLogoImage')" />
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Guruji Portrait Image (URL or Upload)</label>
+                      <div class="input-group input-group-sm">
+                        <input type="text" id="adminGuruImage" class="form-control" placeholder="uploads/guru.jpg" />
+                        <label class="btn btn-outline-secondary mb-0">
+                          Upload <input type="file" accept="image/*" class="d-none" onchange="handleImageUploadToServer(this, 'adminGuruImage')" />
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Grandfather / Guruji Name</label>
+                      <input type="text" id="adminGuruName" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Title / Subtitle</label>
+                      <input type="text" id="adminGuruSubtitle" class="form-control" required />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Home Hero Short Introduction</label>
+                      <textarea id="adminShortIntro" rows="2" class="form-control" required></textarea>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Full Biography Box (Updates About Us Page Live)</label>
+                      <textarea id="adminBioText" rows="5" class="form-control" required></textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Philosophy Quote</label>
+                      <input type="text" id="adminQuoteText" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">WhatsApp Order Number (with 91)</label>
+                      <input type="text" id="adminWhatsappNumber" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Location</label>
+                      <input type="text" id="adminLocation" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Phone</label>
+                      <input type="text" id="adminPhone" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Consultation Timings</label>
+                      <input type="text" id="adminTimings" class="form-control" />
+                    </div>
+                    <div class="col-12 mt-3"><hr /><h6 class="text-maroon fw-bold">हिंदी (Hindi Mode) Fields — Admin Editable</h6></div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">हिंदी वेबसाइट / लोगो नाम (Hindi Site Name)</label>
+                      <input type="text" id="adminSiteNameHi" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">हिंदी नाम / मुख्य शीर्षक (Hindi Guruji / Hero Name)</label>
+                      <input type="text" id="adminGuruNameHi" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">हिंदी उपशीर्षक (Hindi Subtitle)</label>
+                      <input type="text" id="adminGuruSubtitleHi" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">हिंदी स्थान (Hindi Location)</label>
+                      <input type="text" id="adminLocationHi" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">हिंदी संक्षिप्त परिचय (Hindi Short Intro)</label>
+                      <textarea id="adminShortIntroHi" rows="2" class="form-control"></textarea>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">हिंदी विस्तृत परिचय / जीवनी (Hindi Biography)</label>
+                      <textarea id="adminBioTextHi" rows="4" class="form-control"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">हिंदी सिद्धांत / उद्धरण (Hindi Quote)</label>
+                      <input type="text" id="adminQuoteTextHi" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">हिंदी परामर्श समय (Hindi Timings)</label>
+                      <input type="text" id="adminTimingsHi" class="form-control" />
+                    </div>
+
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-saffron px-4">
+                        <i class="bi bi-check-circle me-1"></i> Save Biography &amp; Details
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Tab 2: YouTube Video Uploader -->
+              <div class="tab-pane fade" id="tabVideos">
+                <div class="p-3 border rounded bg-white mb-4">
+                  <h6 class="fw-bold text-maroon mb-2"><i class="bi bi-folder-plus me-1"></i> Create Custom Video Categories (e.g. Kundali, Jyotish)</h6>
+                  <form onsubmit="addCustomVideoCategory(event)" class="d-flex flex-wrap gap-2 mb-2">
+                    <input type="text" id="adminNewVideoCategory" class="form-control form-control-sm w-auto flex-grow-1" placeholder="Nayi category heading likhein (jaise: Kundali, Jyotish, Muhurta)..." />
+                    <button type="submit" class="btn btn-sm btn-saffron"><i class="bi bi-plus-circle me-1"></i> Add Category</button>
+                  </form>
+                  <div id="adminVideoCategoryList"></div>
+                </div>
+                <div class="row g-4">
+                  <div class="col-lg-5">
+                    <div class="p-3 border rounded bg-light">
+                      <h5 class="mb-3">Paste YouTube Link to Publish</h5>
+                      <form onsubmit="addAdminVideo(event)">
+                        <div class="mb-2">
+                          <label class="form-label small fw-semibold">YouTube Link or Video ID *</label>
+                          <input
+                            type="text"
+                            id="adminVideoLink"
+                            class="form-control"
+                            placeholder="https://youtu.be/... or watch?v=..."
+                            required
+                          />
+                        </div>
+                        <div class="mb-2">
+                          <label class="form-label small fw-semibold">Video Title *</label>
+                          <input type="text" id="adminVideoTitle" class="form-control" required />
+                        </div>
+                        <div class="row g-2 mb-2">
+                          <div class="col-6">
+                            <label class="form-label small fw-semibold">Select Category</label>
+                            <select id="adminVideoCategorySelect" class="form-select form-select-sm"></select>
+                          </div>
+                          <div class="col-6">
+                            <label class="form-label small fw-semibold">Or Type New Category</label>
+                            <input type="text" id="adminVideoCategoryCustom" class="form-control form-control-sm" placeholder="e.g. Kundali" />
+                          </div>
+                        </div>
+                        <div class="mb-2">
+                          <label class="form-label small fw-semibold">Duration</label>
+                          <input type="text" id="adminVideoDuration" class="form-control" value="25:00" />
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label small fw-semibold">Short Description</label>
+                          <textarea id="adminVideoDesc" rows="2" class="form-control"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-maroon w-100">
+                          <i class="bi bi-youtube me-1"></i> Publish Video to Website
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                  <div class="col-lg-7">
+                    <h5 class="mb-3">Active YouTube Videos</h5>
+                    <div id="adminVideoManageList"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Book Purchasing Control -->
+              <div class="tab-pane fade" id="tabBooks">
+                <div class="row g-4">
+                  <div class="col-lg-5">
+                    <div class="p-3 border rounded bg-light">
+                      <h5 class="mb-3">Add New Book</h5>
+                      <form onsubmit="addAdminBook(event)">
+                        <div class="mb-2">
+                          <label class="form-label small fw-semibold">Book Name *</label>
+                          <input type="text" id="adminBookTitle" class="form-control" required />
+                        </div>
+                        <div class="row g-2 mb-2">
+                          <div class="col-6">
+                            <label class="form-label small fw-semibold">Price (Rs.) *</label>
+                            <input type="number" id="adminBookPrice" class="form-control" value="350" required />
+                          </div>
+                          <div class="col-6">
+                            <label class="form-label small fw-semibold">Stock Qty</label>
+                            <input type="number" id="adminBookStock" class="form-control" value="20" />
+                          </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                          <div class="col-6">
+                            <label class="form-label small fw-semibold">Language</label>
+                            <input type="text" id="adminBookLanguage" class="form-control" value="Hindi" />
+                          </div>
+                          <div class="col-6">
+                            <label class="form-label small fw-semibold">Pages</label>
+                            <input type="number" id="adminBookPages" class="form-control" value="240" />
+                          </div>
+                        </div>
+                                                <div class="mb-2">
+                          <label class="form-label small fw-semibold">Book Cover Image (URL or Upload)</label>
+                          <div class="input-group input-group-sm">
+                            <input type="text" id="adminBookImage" class="form-control" placeholder="uploads/book.jpg" />
+                            <label class="btn btn-outline-secondary mb-0">
+                              Upload <input type="file" accept="image/*" class="d-none" onchange="handleImageUploadToServer(this, 'adminBookImage')" />
+                            </label>
+                          </div>
+                        </div>
+                        <div class="mb-2">
+                          <label class="form-label small fw-semibold">Tag / Badge</label>
+                          <input type="text" id="adminBookBadge" class="form-control" value="New Edition" />
+                        </div>
+                        <div class="mb-2">
+                          <label class="form-label small fw-semibold">Description</label>
+                          <textarea id="adminBookDesc" rows="2" class="form-control"></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                          <input id="adminBookAvailable" class="form-check-input" type="checkbox" checked />
+                          <label class="form-check-label small" for="adminBookAvailable">Available for Purchasing</label>
+                        </div>
+                        <button type="submit" class="btn btn-maroon w-100">
+                          <i class="bi bi-book-half me-1"></i> Add Book to Store
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                  <div class="col-lg-7">
+                    <h5 class="mb-3">Edit Price, Stock &amp; Purchase Status</h5>
+                    <div id="adminBookManageList"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 4: Orders & Security -->
+              <div class="tab-pane fade" id="tabOrdersPin">
+                <div class="row g-4">
+                  <div class="col-lg-7">
+                    <h5 class="mb-3">Recorded Book Orders</h5>
+                    <div id="adminOrdersList"></div>
+                  </div>
+                  <div class="col-lg-5">
+                    <div class="p-3 border rounded bg-light">
+                      <h5 class="mb-3">Change Admin PIN</h5>
+                      <form onsubmit="updateAdminPin(event)" class="d-flex gap-2 mb-4">
+                        <input type="password" id="adminNewPin" class="form-control" placeholder="New PIN (4+ chars)" required />
+                        <button type="submit" class="btn btn-saffron">Save PIN</button>
+                      </form>
+                      <hr />
+                      <h6 class="text-danger">Reset to Default Sample Data</h6>
+                      <button type="button" class="btn btn-outline-danger btn-sm" onclick="resetAllWebsiteDefaults()">
+                        Reset All Edits
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 5: Gallery, Panchang & FAQ -->
+              <div class="tab-pane fade" id="tabExtras">
+                <div class="row g-4">
+                  <div class="col-lg-6">
+                    <div class="p-3 border rounded bg-light mb-4">
+                      <h5 class="mb-3">Panchang Highlight &amp; UPI/Shipping Rules</h5>
+                      <form onsubmit="saveAdminPanchangAndPayment(event)" class="row g-2">
+                        <div class="col-md-6">
+                          <label class="form-label small fw-semibold">Tithi</label>
+                          <input type="text" id="adminPanchangTithi" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label small fw-semibold">Nakshatra</label>
+                          <input type="text" id="adminPanchangNakshatra" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-12">
+                          <label class="form-label small fw-semibold">Muhurta / Guidance Note</label>
+                          <input type="text" id="adminPanchangNote" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-7">
+                          <label class="form-label small fw-semibold">UPI ID for Book Orders</label>
+                          <input type="text" id="adminUpiId" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-5">
+                          <label class="form-label small fw-semibold">Shipping Charge (Rs.)</label>
+                          <input type="number" id="adminShippingCharge" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-12 mt-2">
+                          <button type="submit" class="btn btn-saffron btn-sm">Save Panchang &amp; Payment Info</button>
+                        </div>
+                      </form>
+                    </div>
+
+                    <div class="p-3 border rounded bg-light">
+                      <h5 class="mb-3">Add FAQ Item</h5>
+                      <form onsubmit="addAdminFaqItem(event)">
+                        <div class="mb-2">
+                          <input type="text" id="adminFaqQ" class="form-control form-control-sm" placeholder="Question *" required />
+                        </div>
+                        <div class="mb-2">
+                          <textarea id="adminFaqA" rows="2" class="form-control form-control-sm" placeholder="Answer *" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-maroon btn-sm">Add FAQ</button>
+                      </form>
+                      <div id="adminFaqManageList" class="mt-3"></div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="p-3 border rounded bg-light">
+                      <h5 class="mb-3">Add Gallery Photo / Event</h5>
+                      <form onsubmit="addAdminGalleryItem(event)">
+                        <div class="mb-2">
+                          <input type="text" id="adminGalleryTitle" class="form-control form-control-sm" placeholder="Photo / Event Title *" required />
+                        </div>
+                        <div class="row g-2 mb-2">
+                          <div class="col-6">
+                            <input type="text" id="adminGalleryAlbum" class="form-control form-control-sm" value="Satsang &amp; Pravachan" placeholder="Album" />
+                          </div>
+                          <div class="col-6">
+                            <input type="text" id="adminGalleryDate" class="form-control form-control-sm" value="2026" placeholder="Year / Date" />
+                          </div>
+                        </div>
+                        <div class="mb-2">
+                          <div class="input-group input-group-sm">
+                            <input type="text" id="adminGalleryImage" class="form-control" placeholder="Image URL or Upload" />
+                            <label class="btn btn-outline-secondary mb-0">
+                              Upload <input type="file" accept="image/*" class="d-none" onchange="handleImageUploadToServer(this, 'adminGalleryImage')" />
+                            </label>
+                          </div>
+                        </div>
+                        <div class="mb-2">
+                          <textarea id="adminGalleryCaption" rows="2" class="form-control form-control-sm" placeholder="Short caption"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-maroon btn-sm w-100">Publish to Gallery</button>
+                      </form>
+                      <div id="adminGalleryManageList" class="mt-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+                            <!-- Tab 5: JSON Export / Import Cross-Device Sync -->
+              <div class="tab-pane fade" id="tabJsonSync">
+                <div class="p-3 border rounded bg-light">
+                  <h5 class="mb-2">Transfer Edits Across Devices via JSON</h5>
+                  <p class="small text-muted mb-3">
+                    Because this website runs directly from local HTML/JS files without a paid server, export a <code>.json</code> file on one device and import it on another device (or keep a backup copy).
+                  </p>
+                  <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button type="button" class="btn btn-saffron" onclick="downloadWebsiteJsonBackup()">
+                      <i class="bi bi-download me-1"></i> Download JSON Backup
+                    </button>
+                    <button type="button" class="btn btn-maroon" onclick="copyWebsiteJsonToClipboard()">
+                      <i class="bi bi-clipboard me-1"></i> Copy JSON
+                    </button>
+                    <label class="btn btn-outline-dark mb-0">
+                      <i class="bi bi-upload me-1"></i> Import .json File
+                      <input type="file" accept=".json,application/json" class="d-none" onchange="handleJsonFileUpload(event)" />
+                    </label>
+                  </div>
+                  <label class="form-label small fw-semibold">JSON Bundle Preview / Paste JSON to Import</label>
+                  <textarea id="adminJsonPreview" rows="8" class="form-control font-monospace small mb-2"></textarea>
+                  <button type="button" class="btn btn-success btn-sm" onclick="importFromJsonTextarea()">
+                    <i class="bi bi-check2-square me-1"></i> Apply JSON from Box Above
+                  </button>
+
+                  <hr class="my-4" />
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">Automatic Cross-Device Backend Sync</h5>
+                    <span class="badge backend-sync-badge bg-secondary">Local Mode</span>
+                  </div>
+                  <p class="small text-muted mb-3">
+                    Connect to the included <code>api.php</code> (for standard shared hosting/cPanel) or Node.js <code>server.js</code> endpoint so every edit in Admin automatically updates across all visitors' phones and computers.
+                  </p>
+                  <form onsubmit="saveBackendSettingsForm(event)" class="row g-2 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Backend API URL</label>
+                      <input type="text" id="adminSyncEndpoint" class="form-control form-control-sm" placeholder="api.php or http://localhost:3000/api/data" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Server Write Secret Key</label>
+                      <input type="text" id="adminSyncApiKey" class="form-control form-control-sm" placeholder="vedic-secret-2026" required />
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input id="adminAutoSyncCheck" class="form-check-input" type="checkbox" checked />
+                        <label class="form-check-label small" for="adminAutoSyncCheck">Auto-push edits to server immediately on save</label>
+                      </div>
+                    </div>
+                    <div class="col-12 d-flex flex-wrap gap-2 mt-2">
+                      <button type="submit" class="btn btn-maroon btn-sm">Save &amp; Push Now</button>
+                      <button type="button" class="btn btn-outline-primary btn-sm" onclick="pullFromBackendServer(false)">Pull Latest from Server</button>
+                    </div>
+                  </form>
+
+                  <hr class="my-4" />
+                  <h5 class="mb-2">Trackon Courier API Integration (Ready for Key &amp; Endpoint)</h5>
+                  <p class="small text-muted mb-3">
+                    Jab Trackon se API URL aur Key mile, yahan set karein. Jab tak live API off/demo mein hai, tab order status &amp; AWB ke hisaab se step-by-step courier timeline dikhega.
+                  </p>
+                  <form onsubmit="saveTrackonApiSettingsForm(event)" class="row g-2">
+                    <div class="col-md-4">
+                      <label class="form-label small fw-semibold">Mode</label>
+                      <select id="adminTrackonMode" class="form-select form-select-sm">
+                        <option value="demo">Timeline / Demo Mode</option>
+                        <option value="live">Live Trackon API</option>
+                      </select>
+                    </div>
+                    <div class="col-md-8">
+                      <label class="form-label small fw-semibold">Trackon Tracking Endpoint URL</label>
+                      <input type="text" id="adminTrackonApiUrl" class="form-control form-control-sm" placeholder="https://api.trackon.example/track" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Trackon API Key / Token</label>
+                      <input type="text" id="adminTrackonApiKey" class="form-control form-control-sm" placeholder="Enter Trackon API Key" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Trackon Web Tracking URL Template ({awb})</label>
+                      <input type="text" id="adminTrackonUrlTemplate" class="form-control form-control-sm" value="https://www.trackon.in/tracking/?awb={awb}" />
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input id="adminTrackonEnabled" class="form-check-input" type="checkbox" />
+                        <label class="form-check-label small" for="adminTrackonEnabled">Enable Trackon tracking on customer order lookup</label>
+                      </div>
+                    </div>
+                    <div class="col-12 mt-2">
+                      <button type="submit" class="btn btn-saffron btn-sm">Save Trackon API Settings</button>
+                    </div>
+                  </form>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <header class="hero-vedic py-5">
+      <div class="container py-2">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <p class="sanskrit-shloka mb-2 dynamic-shloka">"Jyotisham Suryadi Grahanam Bodhakam Shastram"</p>
+            <h1 class="display-5 fw-bold mb-2 dynamic-guru-name">Pt. Shri Ramashankar Shastri Ji</h1>
+            <p class="lead text-warning mb-3 dynamic-guru-subtitle">Jyotishacharya &amp; Vedic Scholar (45+ Years of Sadhana)</p>
+            <p class="mb-4 dynamic-short-intro"></p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#videos" class="btn btn-saffron btn-lg"><i class="bi bi-play-circle me-1"></i> YouTube Videos</a>
+              <a href="#books" class="btn btn-outline-warning btn-lg hero-books-btn d-none"><i class="bi bi-book me-1"></i> Book Store</a>
+              <a href="about.html" class="btn btn-light btn-lg">Biography</a>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center">
+            <div class="guru-portrait-frame d-inline-block dynamic-guru-portrait">
+              <div
+                class="d-flex flex-column justify-content-center align-items-center rounded-3"
+                style="width: 280px; height: 310px; background: linear-gradient(180deg, #f3e2c3 0%, #e4c694 100%); color: #5c1916;"
+              >
+                <div style="font-size: 4rem;">*</div>
+                <h5 class="mt-2 px-3 dynamic-guru-name">Pt. Shri Ramashankar Shastri Ji</h5>
+                <small class="text-muted px-3 dynamic-location">Raebareli &amp; Varanasi, UP</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-3">
+      <div class="container">
+        <div id="panchangHighlightBar" class="mb-3"></div>
+        <div id="searchFilterFeedback"></div>
+      </div>
+    </section>
+
+    <section id="videos" class="py-4 bg-white border-top border-bottom">
+      <div class="container py-3">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">YouTube Video Discourses</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div id="videoFilterBar" class="d-flex flex-wrap justify-content-center gap-2 mb-4"></div>
+        <div id="videosGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <section id="books" class="py-5 d-none">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Books &amp; Granth Store</h2>
+          <p class="text-muted">Book names, prices, stock, and availability controlled dynamically</p>
+          <div class="section-divider"></div>
+        </div>
+        <div id="bookFilterBar" class="mb-4"></div>
+        <div id="booksGrid" class="row g-4"></div>
+
+        <div class="vedic-card p-3 px-4 mt-5 d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <h5 class="mb-1"><i class="bi bi-bag-check text-warning me-2"></i>Ready to Checkout Your Selected Books?</h5>
+            <p class="small text-muted mb-0">Open the dedicated Cart &amp; Payment page to review quantities, pay via UPI/QR, or confirm on WhatsApp.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-dark px-3" onclick="openOrderTrackerModal()">
+              <i class="bi bi-truck me-1"></i> Track Order
+            </button>
+            <a href="cart.html" class="btn btn-maroon px-4">
+              <i class="bi bi-bag me-1"></i> Go to Cart &amp; Checkout (<span class="cart-count-badge">0</span>)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section id="faq" class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Frequently Asked Questions</h2>
+          <p class="text-muted">Book orders, delivery, videos, and guidance</p>
+          <div class="section-divider"></div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div id="faqAccordion" class="accordion"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="galleryLightboxTitle">Gallery Preview</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center" id="galleryLightboxBody"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer-vedic py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div><strong class="dynamic-site-name">Vedic Jyotish Kendra</strong> — <span class="dynamic-guru-name">Pt. Shri Ramashankar Shastri Ji</span></div>
+      <div class="d-flex gap-3 small">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js?v=20261206"></script>
+</body>
+</html>

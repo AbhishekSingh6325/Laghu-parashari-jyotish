@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Cart &amp; Checkout - Vedic Jyotish Kendra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="styles.css?v=20261206" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-vedic sticky-top">
+    <div class="container">
+      <a class="navbar-brand dynamic-logo-container" href="index.html">Vedic Jyotish Kendra</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+          <li class="nav-item books-nav-item d-none"><a class="nav-link" href="index.html#books">Books</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item cart-nav-item ms-lg-2 mt-2 mt-lg-0 d-none">
+            <a class="btn btn-saffron btn-sm" href="cart.html">
+              <i class="bi bi-bag me-1"></i> Cart (<span class="cart-count-badge">0</span>)
+            </a>
+          </li>
+        </ul>
+
+        <button type="button" class="btn btn-outline-warning btn-sm ms-lg-2 my-1 my-lg-0 lang-toggle-btn" onclick="toggleSiteLanguage()">हिंदी</button>
+        <form class="d-flex ms-lg-2 my-2 my-lg-0" autocomplete="off" onsubmit="handleSecretSearchSubmit(event)">
+          <input
+            id="secretSearchInput"
+            type="text"
+            inputmode="search"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-autocomplete="none"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            data-bwignore="true"
+            data-form-type="other"
+            readonly
+            onfocus="this.removeAttribute('readonly'); clearAdminCodeIfPresent(this);"
+            class="form-control form-control-sm secret-search-input"
+            placeholder="Search books or videos..."
+            aria-label="Search"
+            oninput="handleSecretSearchLiveInput()"
+          />
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div id="booksDisabledNotice" class="container py-5 d-none"><div class="vedic-card p-5 text-center"><h3>Book Store &amp; Orders Paused</h3><p class="text-muted">Books aur Order section abhi admin dwara band kiya gaya hai.</p><a href="index.html" class="btn btn-maroon">Back to Home</a></div></div>
+    <div id="cartMainSection">
+    <header class="hero-vedic py-4">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <p class="sanskrit-shloka mb-1">Granth &amp; Pustak Order Checkout</p>
+            <h1 class="h2 fw-bold mb-0"><i class="bi bi-bag-check text-warning me-2"></i>Your Book Cart &amp; Payment</h1>
+          </div>
+          <a href="index.html#books" class="btn btn-outline-warning">
+            <i class="bi bi-arrow-left me-1"></i> Continue Browsing Books
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="vedic-card p-4 p-md-5">
+          <div id="cartContainer"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="footer-vedic py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div><strong class="dynamic-site-name">Vedic Jyotish Kendra</strong> — <span class="dynamic-guru-name">Pt. Shri Ramashankar Shastri Ji</span></div>
+      <div class="d-flex gap-3 small">
+        <a href="index.html">Home</a>
+        <a href="index.html#books" class="d-none">Books</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js?v=20261206"></script>
+</body>
+</html>

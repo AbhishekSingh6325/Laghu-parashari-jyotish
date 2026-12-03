@@ -1,0 +1,273 @@
+/* Shared Vedic Jyotish Dynamic Theme (Parchment, Saffron & Deep Maroon) */
+:root {
+  --vedic-bg: #fbf6ec;
+  --vedic-card: #fffdf8;
+  --vedic-maroon: #5c1916;
+  --vedic-maroon-dark: #3d0f0d;
+  --vedic-saffron: #d97706;
+  --vedic-gold: #c59b27;
+  --vedic-text: #2c1e16;
+  --vedic-muted: #6b584c;
+  --vedic-border: #e6d5b8;
+}
+
+body {
+  background-color: var(--vedic-bg);
+  color: var(--vedic-text);
+  font-family: 'Lora', Georgia, serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .font-cinzel {
+  font-family: 'Cinzel', serif;
+  color: var(--vedic-maroon);
+}
+
+.navbar-vedic {
+  background: linear-gradient(90deg, var(--vedic-maroon-dark) 0%, var(--vedic-maroon) 100%);
+  border-bottom: 3px solid var(--vedic-gold);
+}
+
+.navbar-vedic .navbar-brand {
+  font-family: 'Cinzel', serif;
+  color: #fce8b2 !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.navbar-vedic .nav-link {
+  color: #f8ebd2 !important;
+  font-weight: 500;
+  margin: 0 6px;
+  padding-bottom: 4px;
+}
+
+.navbar-vedic .nav-link:hover,
+.navbar-vedic .nav-link.active {
+  color: #fbbf24 !important;
+  border-bottom: 2px solid #fbbf24;
+}
+
+.secret-search-input {
+  background-color: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--vedic-gold);
+  color: var(--vedic-text);
+  font-size: 0.88rem;
+  min-width: 195px;
+}
+
+.secret-search-input:focus {
+  background-color: #ffffff;
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 0.2rem rgba(251, 191, 36, 0.25);
+}
+
+.hero-vedic {
+  background: radial-gradient(circle at top right, #7c241e 0%, #3d0f0d 100%);
+  color: #fff8eb;
+  border-bottom: 4px solid var(--vedic-gold);
+}
+
+.hero-vedic h1 {
+  color: #fde68a;
+}
+
+.sanskrit-shloka {
+  color: #fcd34d;
+  font-style: italic;
+  letter-spacing: 0.4px;
+}
+
+.btn-saffron {
+  background-color: var(--vedic-saffron);
+  border-color: var(--vedic-saffron);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-saffron:hover {
+  background-color: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.btn-maroon {
+  background-color: var(--vedic-maroon);
+  border-color: var(--vedic-maroon);
+  color: #fff8eb;
+  font-weight: 600;
+}
+
+.btn-maroon:hover {
+  background-color: var(--vedic-maroon-dark);
+  color: #fde68a;
+}
+
+.vedic-card {
+  background-color: var(--vedic-card);
+  border: 1px solid var(--vedic-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(92, 25, 22, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vedic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(92, 25, 22, 0.12);
+}
+
+.section-divider {
+  width: 90px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--vedic-saffron), transparent);
+  margin: 12px auto 24px auto;
+}
+
+.guru-portrait-frame {
+  border: 5px solid var(--vedic-gold);
+  border-radius: 16px;
+  padding: 6px;
+  background: #fffdf8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.book-cover-box {
+  height: 200px;
+  background: linear-gradient(135deg, #5c1916 0%, #8b2b23 100%);
+  color: #fde68a;
+  border-radius: 8px;
+  border: 2px solid var(--vedic-gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.admin-panel-box {
+  background: #fffdf8;
+  border: 2px solid var(--vedic-gold);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(61, 15, 13, 0.16);
+}
+
+.admin-badge-pill {
+  background-color: #3d0f0d;
+  color: #fde68a;
+  border: 1px solid var(--vedic-gold);
+}
+
+.footer-vedic {
+  background-color: var(--vedic-maroon-dark);
+  color: #f3e5c8;
+  border-top: 3px solid var(--vedic-gold);
+}
+
+.footer-vedic a {
+  color: #fcd34d;
+  text-decoration: none;
+}
+
+.footer-vedic a:hover {
+  text-decoration: underline;
+}
+
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fffdf8;
+  padding: 2px;
+}
+
+.book-cover-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--vedic-gold);
+}
+
+.guru-portrait-img {
+  width: 280px;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--vedic-gold);
+}
+
+.gallery-thumb-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-bottom: 2px solid var(--vedic-border);
+}
+
+.gallery-placeholder-box {
+  height: 190px;
+  background: linear-gradient(135deg, #f8ebd2 0%, #ead2a6 100%);
+  color: var(--vedic-maroon);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  text-align: center;
+  border-bottom: 2px solid var(--vedic-border);
+}
+
+
+.vedic-video-carousel .carousel-control-prev,
+.vedic-video-carousel .carousel-control-next {
+  width: 38px;
+  height: 38px;
+  top: 42%;
+  border-radius: 50%;
+  background: var(--vedic-maroon);
+  opacity: 0.92;
+}
+
+.vedic-video-carousel .carousel-control-prev {
+  left: -10px;
+}
+
+.vedic-video-carousel .carousel-control-next {
+  right: -10px;
+}
+
+.vedic-video-carousel .carousel-indicators [data-bs-target] {
+  background-color: var(--vedic-maroon);
+}
+
+.bg-maroon {
+  background-color: var(--vedic-maroon) !important;
+  color: #fff !important;
+}
+
+html.books-order-disabled #books,
+html.books-order-disabled a[href*="cart.html"],
+html.books-order-disabled a[href*="#books"],
+html.books-order-disabled .books-nav-item,
+html.books-order-disabled .cart-nav-item,
+html.books-order-disabled .hero-books-btn,
+html.books-order-disabled .cart-btn-wrap {
+  display: none !important;
+}
