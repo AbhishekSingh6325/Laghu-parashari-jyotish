@@ -265,6 +265,7 @@ h1, h2, h3, h4, h5, h6, .font-cinzel {
 html.books-order-disabled #books,
 html.books-order-disabled a[href*="cart.html"],
 html.books-order-disabled a[href*="#books"],
+html.books-order-disabled a[href*="books.html"],
 html.books-order-disabled .books-nav-item,
 html.books-order-disabled .cart-nav-item,
 html.books-order-disabled .hero-books-btn,
@@ -331,7 +332,6 @@ html, body {
   border-radius: 12px;
 }
 
-/* Admin Panel Tabs in One Clean Scrollable Row */
 #adminDashboard .nav-pills {
   display: flex;
   flex-wrap: nowrap;
@@ -361,7 +361,6 @@ html, body {
   border-color: var(--vedic-maroon);
 }
 
-/* Mobile & Tablet Breakpoints */
 @media (max-width: 991.98px) {
   .navbar-vedic .navbar-brand.dynamic-logo-container {
     max-width: calc(100% - 64px);

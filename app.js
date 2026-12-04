@@ -365,8 +365,7 @@ function saveCart(cart) {
 }
 
 function getAdminPin() {
-  const site = getSiteData();
-  return String(site.adminPin || localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_ADMIN_PIN).trim();
+  return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_ADMIN_PIN;
 }
 
 function isAdminSessionUnlocked() {
@@ -480,22 +479,48 @@ function openSecretAdminGate() {
   }
 }
 
-function unlockAdminPanel(event) {
+async function unlockAdminPanel(event) {
   event.preventDefault();
   const pinInput = document.getElementById("adminPinInput");
   const statusEl = document.getElementById("adminPinError");
   const entered = (pinInput?.value || "").trim();
+  if (!entered) return;
 
-  if (entered === getAdminPin()) {
+  const completeUnlock = () => {
     setAdminSessionUnlocked(true);
     if (statusEl) statusEl.textContent = "";
     pinInput.value = "";
-    document.getElementById("adminPinGate").classList.add("d-none");
-    document.getElementById("adminDashboard").classList.remove("d-none");
+    document.getElementById("adminPinGate")?.classList.add("d-none");
+    document.getElementById("adminDashboard")?.classList.remove("d-none");
     populateAdminForms();
     renderAdminLists();
-  } else if (statusEl) {
-    statusEl.textContent = "Incorrect PIN. Default PIN is 2026.";
+  };
+
+  try {
+    const cfg = getBackendSyncConfig();
+    const baseUrl = (cfg.endpointUrl || "/api/data").replace(/\/api\/data.*$/, "").replace(/api\.php.*$/, "");
+    const verifyUrl = cfg.endpointUrl === "api.php" ? "api.php?action=verify_pin" : (baseUrl + "/api/verify-pin");
+    const res = await fetch(verifyUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin: entered })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.ok) {
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, entered);
+      completeUnlock();
+      return;
+    }
+    if (statusEl) {
+      statusEl.textContent = out.error || "Incorrect Admin PIN.";
+    }
+    return;
+  } catch (_) {
+    if (entered === getAdminPin()) {
+      completeUnlock();
+    } else if (statusEl) {
+      statusEl.textContent = "Incorrect Admin PIN.";
+    }
   }
 }
 
@@ -836,9 +861,8 @@ function updateAdminPin(event) {
     return;
   }
   localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, nextPin);
-  saveSiteData({ adminPin: nextPin });
   document.getElementById("adminNewPin").value = "";
-  showAdminToast("Admin PIN updated & synced across devices.");
+  showAdminToast("Admin PIN updated.");
 }
 
 function resetAllWebsiteDefaults() {
@@ -1174,6 +1198,7 @@ function ensureBooksVisibilityStyleTag() {
     "html.books-order-disabled #books," +
     "html.books-order-disabled a[href*='cart.html']," +
     "html.books-order-disabled a[href*='#books']," +
+    "html.books-order-disabled a[href*='books.html']," +
     "html.books-order-disabled .books-nav-item," +
     "html.books-order-disabled .cart-nav-item," +
     "html.books-order-disabled .hero-books-btn," +
@@ -1203,8 +1228,12 @@ function applyBooksAndOrderVisibility() {
       booksSection.style.removeProperty("display");
     }
   }
+  const booksDisabledNotice = document.getElementById("booksDisabledNotice");
+  if (booksDisabledNotice) {
+    booksDisabledNotice.classList.toggle("d-none", enabled);
+  }
 
-  document.querySelectorAll('a[href*="cart.html"], a[href*="#books"], .books-nav-item, .cart-nav-item, .hero-books-btn, .cart-btn-wrap').forEach((el) => {
+  document.querySelectorAll('a[href*="cart.html"], a[href*="#books"], a[href*="books.html"], .books-nav-item, .cart-nav-item, .hero-books-btn, .cart-btn-wrap').forEach((el) => {
     const parentLi = el.closest("li.nav-item");
     if (parentLi) {
       parentLi.classList.toggle("d-none", !enabled);
@@ -1985,25 +2014,21 @@ const TRACKON_DEFAULT_CONFIG = {
 
 function getTrackonConfig() {
   const cfg = getBackendSyncConfig();
-  const site = getSiteData();
   return {
     ...TRACKON_DEFAULT_CONFIG,
-    ...(cfg.trackon || {}),
-    ...(site.trackon || {})
+    ...(cfg.trackon || {})
   };
 }
 
 function saveTrackonConfig(nextTrackon) {
-  const merged = {
-    ...getTrackonConfig(),
-    ...nextTrackon
-  };
   const cfg = getBackendSyncConfig();
   saveBackendSyncConfig({
     ...cfg,
-    trackon: merged
+    trackon: {
+      ...getTrackonConfig(),
+      ...nextTrackon
+    }
   });
-  saveSiteData({ trackon: merged });
 }
 
 function normalizeTrackonStatus(rawStatus) {
@@ -2726,13 +2751,6 @@ async function pullFromBackendServer(silent = false) {
         mergedSite.booksAndOrderUpdatedAt = localSite.booksAndOrderUpdatedAt;
       }
       writeJson(STORAGE_KEYS.SITE, mergedSite);
-      if (mergedSite.adminPin) {
-        localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, String(mergedSite.adminPin).trim());
-      }
-      if (mergedSite.trackon && typeof mergedSite.trackon === "object") {
-        const curCfg = getBackendSyncConfig();
-        saveBackendSyncConfig({ ...curCfg, trackon: { ...TRACKON_DEFAULT_CONFIG, ...mergedSite.trackon } });
-      }
       if (Array.isArray(data.videos) && data.videos.length) writeJson(STORAGE_KEYS.VIDEOS, data.videos);
       if (Array.isArray(data.books)) writeJson(STORAGE_KEYS.BOOKS, data.books);
       if (data.panchang && typeof data.panchang === "object") writeJson(STORAGE_KEYS.PANCHANG, { ...DEFAULT_PANCHANG, ...data.panchang });
@@ -2789,7 +2807,6 @@ function saveBackendSettingsForm(event) {
   const apiKey = document.getElementById("adminSyncApiKey").value.trim();
   const autoSyncEnabled = document.getElementById("adminAutoSyncCheck").checked;
   saveBackendSyncConfig({ endpointUrl, apiKey, autoSyncEnabled });
-  saveSiteData({ syncEndpointUrl: endpointUrl, autoSyncEnabled });
   showAdminToast("Backend sync settings saved. Testing connection...");
   pushToBackendServer(false);
 }
@@ -2850,7 +2867,7 @@ document.addEventListener("DOMContentLoaded", () => {
         '</div>';
     }
   }
-  if (window.location.hash === "#admin" || isAdminSessionUnlocked()) {
+  if (window.location.hash === "#admin") {
     openSecretAdminGate();
   }
 });
