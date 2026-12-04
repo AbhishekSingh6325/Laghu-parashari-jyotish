@@ -7,8 +7,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = String(process.env.ADMIN_PIN || "2026").trim();
 const WRITE_SECRET_KEY = String(process.env.WRITE_SECRET_KEY || "vedic-secret-2026").trim();
+const ALLOWED_ORIGINS = String(process.env.ALLOWED_ORIGINS || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 const DATA_FILE = path.join(__dirname, "site-data.json");
-const UPLOADS_DIR = path.join(__dirname, "uploads");
+const UPLOADS_DIR = path.resolve(__dirname, "uploads");
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -70,14 +76,38 @@ function sanitizePublicPayload(rawObj) {
   return copy;
 }
 
-app.use(express.json({ limit: "8mb" }));
+function resolveCorsOrigin(req) {
+  const origin = String(req.header("Origin") || "").trim();
+  if (!origin) return null;
+  if (ALLOWED_ORIGINS.length > 0) {
+    return ALLOWED_ORIGINS.includes(origin) ? origin : null;
+  }
+  const host = String(req.header("Host") || "").trim();
+  if (host && (origin === `https://${host}` || origin === `http://${host}`)) {
+    return origin;
+  }
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+    return origin;
+  }
+  return null;
+}
+
+app.use(express.json({ limit: "6mb" }));
 
 app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", "*");
+  const allowedOrigin = resolveCorsOrigin(req);
+  if (allowedOrigin) {
+    res.header("Access-Control-Allow-Origin", allowedOrigin);
+    res.header("Vary", "Origin");
+  }
   res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.header("Access-Control-Allow-Headers", "Content-Type, X-API-Key");
   res.header("X-Content-Type-Options", "nosniff");
-  if (req.method === "OPTIONS") return res.sendStatus(204);
+  res.header("X-Frame-Options", "SAMEORIGIN");
+  res.header("Referrer-Policy", "no-referrer-when-downgrade");
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(allowedOrigin ? 204 : 403);
+  }
   next();
 });
 
@@ -151,18 +181,33 @@ app.post("/api/upload", (req, res) => {
   }
 
   const { filename, dataUrl } = req.body || {};
-  const match = String(dataUrl || "").match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
+  const match = String(dataUrl || "").match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=]+)$/);
   if (!match) {
     return res.status(400).json({ ok: false, error: "Unsupported image format" });
   }
 
-  const ext = match[1].toLowerCase() === "jpeg" ? "jpg" : match[1].toLowerCase();
-  const baseName = path.basename(String(filename || "img"), path.extname(String(filename || "img"))).replace(/[^a-zA-Z0-9_-]/g, "_") || "upload";
-  const outName = `${baseName}-${Date.now()}.${ext}`;
-  const outPath = path.join(UPLOADS_DIR, outName);
+  const imgBuffer = Buffer.from(match[2], "base64");
+  if (!imgBuffer.length || imgBuffer.length > MAX_UPLOAD_BYTES) {
+    return res.status(400).json({ ok: false, error: "Image must be between 1 byte and 4 MB" });
+  }
+
+  const extMap = { png: "png", jpeg: "jpg", jpg: "jpg", webp: "webp", gif: "gif" };
+  const ext = extMap[match[1].toLowerCase()];
+  if (!ext) {
+    return res.status(400).json({ ok: false, error: "Invalid image extension" });
+  }
+
+  const rawBase = path.basename(String(filename || "img"), path.extname(String(filename || "img")));
+  const safeBase = rawBase.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 40) || "upload";
+  const outName = `${safeBase}-${Date.now()}-${crypto.randomBytes(3).toString("hex")}.${ext}`;
+  const outPath = path.resolve(UPLOADS_DIR, outName);
+
+  if (!outPath.startsWith(UPLOADS_DIR + path.sep)) {
+    return res.status(400).json({ ok: false, error: "Invalid upload path" });
+  }
 
   try {
-    fs.writeFileSync(outPath, Buffer.from(match[2], "base64"));
+    fs.writeFileSync(outPath, imgBuffer, { flag: "wx" });
     res.json({ ok: true, url: `uploads/${outName}` });
   } catch (err) {
     res.status(500).json({ ok: false, error: "Failed to save uploaded image" });
@@ -170,5 +215,5 @@ app.post("/api/upload", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Vedic Jyotish website + secured API running at http://localhost:${PORT}`);
+  console.log(`Vedic Jyotish website + hardened API running at http://localhost:${PORT}`);
 });

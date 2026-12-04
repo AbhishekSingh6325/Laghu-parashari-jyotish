@@ -2607,6 +2607,18 @@ function printLatestOrderReceipt() {
   win.document.close();
 }
 
+function safeMediaUrl(rawUrl, allowDataImage = true) {
+  const val = String(rawUrl || "").trim();
+  if (!val) return "";
+  if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(val)) {
+    return val;
+  }
+  if (/^(https?:\/\/|\.?\/?[a-zA-Z0-9_./-]+)/i.test(val) && !/^(javascript|data|vbscript):/i.test(val)) {
+    return val;
+  }
+  return "";
+}
+
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
