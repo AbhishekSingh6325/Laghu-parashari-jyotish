@@ -1174,7 +1174,6 @@ function ensureBooksVisibilityStyleTag() {
     "html.books-order-disabled #books," +
     "html.books-order-disabled a[href*='cart.html']," +
     "html.books-order-disabled a[href*='#books']," +
-    "html.books-order-disabled a[href*='books.html']," +
     "html.books-order-disabled .books-nav-item," +
     "html.books-order-disabled .cart-nav-item," +
     "html.books-order-disabled .hero-books-btn," +
@@ -1204,12 +1203,8 @@ function applyBooksAndOrderVisibility() {
       booksSection.style.removeProperty("display");
     }
   }
-  const booksDisabledNotice = document.getElementById("booksDisabledNotice");
-  if (booksDisabledNotice) {
-    booksDisabledNotice.classList.toggle("d-none", enabled);
-  }
 
-  document.querySelectorAll('a[href*="cart.html"], a[href*="#books"], a[href*="books.html"], .books-nav-item, .cart-nav-item, .hero-books-btn, .cart-btn-wrap').forEach((el) => {
+  document.querySelectorAll('a[href*="cart.html"], a[href*="#books"], .books-nav-item, .cart-nav-item, .hero-books-btn, .cart-btn-wrap').forEach((el) => {
     const parentLi = el.closest("li.nav-item");
     if (parentLi) {
       parentLi.classList.toggle("d-none", !enabled);
