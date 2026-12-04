@@ -271,3 +271,116 @@ html.books-order-disabled .hero-books-btn,
 html.books-order-disabled .cart-btn-wrap {
   display: none !important;
 }
+
+
+/* === RESPONSIVE & BEAUTIFUL LAYOUT POLISH (ALL SCREENS) === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.navbar-vedic .container {
+  gap: 8px;
+}
+
+.navbar-vedic .navbar-brand.dynamic-logo-container {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: clamp(190px, 32vw, 340px);
+  margin-right: 8px;
+}
+
+.navbar-vedic .dynamic-site-name {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(0.88rem, 1.35vw, 1.15rem);
+  line-height: 1.25;
+}
+
+.navbar-vedic .navbar-nav {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.navbar-vedic .nav-link,
+.navbar-vedic .lang-toggle-btn,
+.navbar-vedic .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar-vedic .secret-search-input {
+  min-width: 165px;
+  max-width: 210px;
+}
+
+.hero-vedic .display-5 {
+  font-size: clamp(1.65rem, 3.4vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.guru-portrait-img {
+  width: min(280px, 78vw);
+  height: auto;
+  aspect-ratio: 280 / 310;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Admin Panel Tabs in One Clean Scrollable Row */
+#adminDashboard .nav-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+#adminDashboard .nav-pills .nav-item {
+  flex-shrink: 0;
+}
+
+#adminDashboard .nav-pills .nav-link {
+  white-space: nowrap;
+  font-size: 0.88rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--vedic-border);
+  color: var(--vedic-maroon);
+  background: #fff;
+}
+
+#adminDashboard .nav-pills .nav-link.active {
+  background-color: var(--vedic-maroon);
+  color: #fde68a;
+  border-color: var(--vedic-maroon);
+}
+
+/* Mobile & Tablet Breakpoints */
+@media (max-width: 991.98px) {
+  .navbar-vedic .navbar-brand.dynamic-logo-container {
+    max-width: calc(100% - 64px);
+  }
+  .navbar-vedic .navbar-nav {
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+  .navbar-vedic .secret-search-input {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .admin-panel-box {
+    padding: 1rem !important;
+  }
+  .brand-logo-img {
+    height: 30px;
+  }
+}

@@ -25,7 +25,16 @@
     "locationHi": "रायबरेली, उत्तर प्रदेश, भारत",
     "timingsHi": "प्रातः 9:00 AM - 1:00 PM | सायं 4:00 PM - 7:00 PM",
     "booksAndOrderEnabled": false,
-    "booksAndOrderUpdatedAt": 1796291976947
+    "booksAndOrderUpdatedAt": 1796291976947,
+    "adminPin": "2026",
+    "trackon": {
+      "provider": "Trackon",
+      "enabled": false,
+      "mode": "demo",
+      "apiUrl": "",
+      "apiKey": "",
+      "trackUrlTemplate": "https://www.trackon.in/tracking/?awb={awb}"
+    }
   },
   "videos": [
     {

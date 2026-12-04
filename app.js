@@ -365,7 +365,8 @@ function saveCart(cart) {
 }
 
 function getAdminPin() {
-  return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+  const site = getSiteData();
+  return String(site.adminPin || localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_ADMIN_PIN).trim();
 }
 
 function isAdminSessionUnlocked() {
@@ -835,8 +836,9 @@ function updateAdminPin(event) {
     return;
   }
   localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, nextPin);
+  saveSiteData({ adminPin: nextPin });
   document.getElementById("adminNewPin").value = "";
-  showAdminToast("Admin PIN updated.");
+  showAdminToast("Admin PIN updated & synced across devices.");
 }
 
 function resetAllWebsiteDefaults() {
@@ -1983,21 +1985,25 @@ const TRACKON_DEFAULT_CONFIG = {
 
 function getTrackonConfig() {
   const cfg = getBackendSyncConfig();
+  const site = getSiteData();
   return {
     ...TRACKON_DEFAULT_CONFIG,
-    ...(cfg.trackon || {})
+    ...(cfg.trackon || {}),
+    ...(site.trackon || {})
   };
 }
 
 function saveTrackonConfig(nextTrackon) {
+  const merged = {
+    ...getTrackonConfig(),
+    ...nextTrackon
+  };
   const cfg = getBackendSyncConfig();
   saveBackendSyncConfig({
     ...cfg,
-    trackon: {
-      ...getTrackonConfig(),
-      ...nextTrackon
-    }
+    trackon: merged
   });
+  saveSiteData({ trackon: merged });
 }
 
 function normalizeTrackonStatus(rawStatus) {
@@ -2720,6 +2726,13 @@ async function pullFromBackendServer(silent = false) {
         mergedSite.booksAndOrderUpdatedAt = localSite.booksAndOrderUpdatedAt;
       }
       writeJson(STORAGE_KEYS.SITE, mergedSite);
+      if (mergedSite.adminPin) {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, String(mergedSite.adminPin).trim());
+      }
+      if (mergedSite.trackon && typeof mergedSite.trackon === "object") {
+        const curCfg = getBackendSyncConfig();
+        saveBackendSyncConfig({ ...curCfg, trackon: { ...TRACKON_DEFAULT_CONFIG, ...mergedSite.trackon } });
+      }
       if (Array.isArray(data.videos) && data.videos.length) writeJson(STORAGE_KEYS.VIDEOS, data.videos);
       if (Array.isArray(data.books)) writeJson(STORAGE_KEYS.BOOKS, data.books);
       if (data.panchang && typeof data.panchang === "object") writeJson(STORAGE_KEYS.PANCHANG, { ...DEFAULT_PANCHANG, ...data.panchang });
@@ -2776,6 +2789,7 @@ function saveBackendSettingsForm(event) {
   const apiKey = document.getElementById("adminSyncApiKey").value.trim();
   const autoSyncEnabled = document.getElementById("adminAutoSyncCheck").checked;
   saveBackendSyncConfig({ endpointUrl, apiKey, autoSyncEnabled });
+  saveSiteData({ syncEndpointUrl: endpointUrl, autoSyncEnabled });
   showAdminToast("Backend sync settings saved. Testing connection...");
   pushToBackendServer(false);
 }
